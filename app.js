@@ -26,7 +26,15 @@ let state = {};
 
 // Load State from localStorage
 function loadState() {
-    const rawData = localStorage.getItem('cintrack_state');
+    let rawData = localStorage.getItem('studymentor_state');
+    if (!rawData) {
+        // Migrate legacy state if present
+        const legacyData = localStorage.getItem('cintrack_state');
+        if (legacyData) {
+            rawData = legacyData;
+            localStorage.setItem('studymentor_state', legacyData);
+        }
+    }
     if (rawData) {
         try {
             state = JSON.parse(rawData);
@@ -46,7 +54,7 @@ function loadState() {
 
 // Save State to localStorage
 export function saveState() {
-    localStorage.setItem('cintrack_state', JSON.stringify(state));
+    localStorage.setItem('studymentor_state', JSON.stringify(state));
     updateDashboardStats();
 }
 
