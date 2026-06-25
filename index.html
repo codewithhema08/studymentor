@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CinTrack - Premium Study Planner & Focus Hub</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Main Style sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <i data-lucide="graduation-cap" class="logo-icon"></i>
+                </div>
+                <span class="brand-name">CinTrack</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-view="planner">
+                    <i data-lucide="calendar"></i>
+                    <span>Tasks & Planner</span>
+                </button>
+                <button class="nav-item" data-view="pomodoro">
+                    <i data-lucide="timer"></i>
+                    <span>Pomodoro Focus</span>
+                </button>
+                <button class="nav-item" data-view="flashcards">
+                    <i data-lucide="copy"></i>
+                    <span>Flashcards</span>
+                </button>
+                <button class="nav-item" data-view="quizzes">
+                    <i data-lucide="book-open"></i>
+                    <span>Quiz Studio</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="theme-toggle-btn" class="footer-btn">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                    <span id="theme-text">Toggle Theme</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="app-header">
+                <div class="header-search">
+                    <h1 id="view-title">Dashboard</h1>
+                </div>
+                <div class="header-profile">
+                    <span class="date-badge" id="current-date-badge">June 25, 2026</span>
+                    <div class="xp-badge">
+                        <i data-lucide="zap" class="xp-icon"></i>
+                        <span id="xp-counter">0 XP</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view-panel active">
+                <div class="dashboard-hero">
+                    <div class="hero-content">
+                        <h2>Welcome back, Scholar! 🚀</h2>
+                        <p id="motivational-quote">"The secret of getting ahead is getting started."</p>
+                    </div>
+                    <div class="quick-timer-widget" id="dashboard-quick-timer">
+                        <div class="quick-timer-circle">
+                            <span id="quick-timer-digits">25:00</span>
+                        </div>
+                        <button id="quick-timer-btn" class="btn btn-primary btn-sm">Start Focus</button>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon focus-time">
+                            <i data-lucide="hourglass"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Focus Time</span>
+                            <span class="stat-value" id="stats-focus-time">0m</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon tasks-done">
+                            <i data-lucide="check-circle-2"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Tasks Finished</span>
+                            <span class="stat-value" id="stats-tasks-completed">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon cards-flipped">
+                            <i data-lucide="refresh-cw"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Cards Reviewed</span>
+                            <span class="stat-value" id="stats-cards-reviewed">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon quiz-score">
+                            <i data-lucide="award"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Quiz Success</span>
+                            <span class="stat-value" id="stats-quiz-accuracy">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-row">
+                    <!-- Upcoming schedule / tasks -->
+                    <div class="dashboard-col card-panel">
+                        <div class="panel-header">
+                            <h3>Upcoming Tasks</h3>
+                            <button class="btn-text" data-goto="planner">View All</button>
+                        </div>
+                        <div class="panel-body">
+                            <div class="todo-list-compact" id="dashboard-todo-list">
+                                <!-- Tasks dynamically loaded -->
+                                <p class="empty-state">No upcoming tasks. Add some to get started!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Flashcard review list -->
+                    <div class="dashboard-col card-panel">
+                        <div class="panel-header">
+                            <h3>Recommended Decks</h3>
+                            <button class="btn-text" data-goto="flashcards">Go to Decks</button>
+                        </div>
+                        <div class="panel-body">
+                            <div class="deck-list-compact" id="dashboard-deck-list">
+                                <!-- Decks dynamically loaded -->
+                                <p class="empty-state">No decks created yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks & Planner View -->
+            <section id="planner-view" class="view-panel">
+                <div class="planner-layout">
+                    <!-- Task form and list panel -->
+                    <div class="planner-left">
+                        <div class="card-panel">
+                            <div class="panel-header">
+                                <h2>Manage Tasks</h2>
+                                <button class="btn btn-primary" id="open-task-modal-btn">
+                                    <i data-lucide="plus"></i> New Task
+                                </button>
+                            </div>
+                            
+                            <div class="task-filters">
+                                <button class="filter-btn active" data-filter="all">All</button>
+                                <button class="filter-btn" data-filter="pending">Pending</button>
+                                <button class="filter-btn" data-filter="completed">Completed</button>
+                                <select id="category-filter-select" class="form-input filter-select">
+                                    <option value="all">All Categories</option>
+                                </select>
+                            </div>
+
+                            <div class="task-list-container" id="planner-task-list">
+                                <!-- Tasks loaded dynamically -->
+                                <p class="empty-state">No tasks found. Create one above!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Planner Weekly Grid -->
+                    <div class="planner-right">
+                        <div class="card-panel">
+                            <div class="panel-header">
+                                <h2>Weekly Planner</h2>
+                                <span class="subtitle" id="week-date-range">June 22 - June 28</span>
+                            </div>
+                            
+                            <div class="weekly-calendar" id="weekly-calendar-grid">
+                                <!-- Generated Dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pomodoro Focus View -->
+            <section id="pomodoro-view" class="view-panel">
+                <div class="pomodoro-layout">
+                    <div class="pomodoro-timer-card">
+                        <!-- Mode selections -->
+                        <div class="timer-modes">
+                            <button class="timer-mode-btn active" data-mode="focus">Focus</button>
+                            <button class="timer-mode-btn" data-mode="short-break">Short Break</button>
+                            <button class="timer-mode-btn" data-mode="long-break">Long Break</button>
+                        </div>
+
+                        <!-- Big Circular Timer -->
+                        <div class="timer-visual-container">
+                            <svg class="timer-svg" viewBox="0 0 100 100">
+                                <circle class="timer-track" cx="50" cy="50" r="45"></circle>
+                                <circle class="timer-progress" id="timer-progress-svg" cx="50" cy="50" r="45" stroke-dasharray="282.7" stroke-dashoffset="0"></circle>
+                            </svg>
+                            <div class="timer-text-container">
+                                <span class="timer-digits" id="timer-countdown">25:00</span>
+                                <span class="timer-status-text" id="timer-status">TIME TO FOCUS</span>
+                            </div>
+                        </div>
+
+                        <!-- Timer controls -->
+                        <div class="timer-controls">
+                            <button class="btn btn-secondary btn-icon" id="timer-reset-btn">
+                                <i data-lucide="rotate-ccw"></i>
+                            </button>
+                            <button class="btn btn-primary btn-large" id="timer-toggle-btn">
+                                <i data-lucide="play" id="timer-toggle-icon"></i>
+                                <span id="timer-toggle-text">Start Focus</span>
+                            </button>
+                            <button class="btn btn-secondary btn-icon" id="timer-skip-btn">
+                                <i data-lucide="skip-forward"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pomodoro-options-card card-panel">
+                        <h3>Session Options</h3>
+                        <div class="option-row">
+                            <label for="pomodoro-volume">Sound Alerts Volume</label>
+                            <div class="volume-slider-wrapper">
+                                <i data-lucide="volume-2"></i>
+                                <input type="range" id="pomodoro-volume" min="0" max="100" value="50" class="range-slider">
+                            </div>
+                        </div>
+                        <div class="option-row">
+                            <label class="switch-container">
+                                <input type="checkbox" id="ambient-sound-toggle">
+                                <span class="switch-slider"></span>
+                                <span>Ambient Focus Noise (White Noise)</span>
+                            </label>
+                        </div>
+                        <hr>
+                        <div class="focus-log-panel">
+                            <h4>Today's Sessions</h4>
+                            <div class="focus-log-list" id="focus-log-list">
+                                <p class="empty-state">No focus sessions completed today yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flashcards View -->
+            <section id="flashcards-view" class="view-panel">
+                <!-- Decks Selection List Screen -->
+                <div id="flashcards-list-screen" class="flashcards-screen active">
+                    <div class="view-header-row">
+                        <h2>My Study Decks</h2>
+                        <button class="btn btn-primary" id="open-create-deck-modal">
+                            <i data-lucide="plus"></i> Create Deck
+                        </button>
+                    </div>
+
+                    <div class="decks-grid" id="decks-grid-container">
+                        <!-- Loaded dynamically -->
+                        <p class="empty-state">No decks created yet. Click "Create Deck" to begin.</p>
+                    </div>
+                </div>
+
+                <!-- Deck Review Mode Screen -->
+                <div id="flashcards-review-screen" class="flashcards-screen">
+                    <div class="review-header">
+                        <button class="btn btn-secondary btn-sm btn-icon" id="exit-review-btn">
+                            <i data-lucide="arrow-left"></i> Back to Decks
+                        </button>
+                        <h3 id="review-deck-title">Deck Review</h3>
+                        <span class="deck-progress-badge" id="review-progress-text">1 / 10</span>
+                    </div>
+
+                    <!-- Progress bar -->
+                    <div class="review-progress-bar-container">
+                        <div class="review-progress-bar-fill" id="review-progress-fill" style="width: 10%;"></div>
+                    </div>
+
+                    <!-- Card Body containing 3D card -->
+                    <div class="review-card-container">
+                        <div class="flashcard-3d" id="flashcard-element">
+                            <div class="flashcard-face flashcard-front">
+                                <div class="card-side-tag">QUESTION</div>
+                                <div class="card-content-text" id="flashcard-front-content">Front side of card question.</div>
+                                <div class="card-prompt">Click card or press space to flip</div>
+                            </div>
+                            <div class="flashcard-face flashcard-back">
+                                <div class="card-side-tag">ANSWER</div>
+                                <div class="card-content-text" id="flashcard-back-content">Back side containing answer text.</div>
+                                <div class="card-prompt">Evaluate how well you remembered:</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Controls -->
+                    <div class="review-controls">
+                        <!-- Flips card -->
+                        <button class="btn btn-primary" id="flip-card-btn">
+                            <i data-lucide="rotate-cw"></i> Flip Card
+                        </button>
+                        
+                        <!-- Spaced repetition response controls (appear after flip) -->
+                        <div class="rating-controls hidden" id="rating-controls-container">
+                            <button class="btn btn-danger btn-rating" data-rating="hard">
+                                <i data-lucide="alert-circle"></i> Hard
+                            </button>
+                            <button class="btn btn-warning btn-rating" data-rating="good">
+                                <i data-lucide="check"></i> Good
+                            </button>
+                            <button class="btn btn-success btn-rating" data-rating="easy">
+                                <i data-lucide="sparkles"></i> Easy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deck Edit / Card Manager Screen -->
+                <div id="flashcards-edit-screen" class="flashcards-screen">
+                    <div class="edit-header">
+                        <button class="btn btn-secondary btn-sm btn-icon" id="exit-edit-btn">
+                            <i data-lucide="arrow-left"></i> Back to Decks
+                        </button>
+                        <h3 id="edit-deck-title">Edit Deck: Physics 101</h3>
+                        <button class="btn btn-primary btn-sm" id="open-add-card-modal-btn">
+                            <i data-lucide="plus"></i> Add Card
+                        </button>
+                    </div>
+
+                    <div class="cards-manager-list" id="cards-manager-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Studio View -->
+            <section id="quizzes-view" class="view-panel">
+                <!-- Quizzes List Screen -->
+                <div id="quizzes-list-screen" class="quizzes-screen active">
+                    <div class="view-header-row">
+                        <h2>Quiz Studio</h2>
+                        <button class="btn btn-primary" id="open-create-quiz-modal">
+                            <i data-lucide="plus"></i> Create Quiz
+                        </button>
+                    </div>
+
+                    <div class="quizzes-grid" id="quizzes-grid-container">
+                        <!-- Quizzes loaded dynamically -->
+                        <p class="empty-state">No quizzes available. Design one to test your learning!</p>
+                    </div>
+                </div>
+
+                <!-- Quiz Taker Screen -->
+                <div id="quizzes-take-screen" class="quizzes-screen">
+                    <div class="quiz-header">
+                        <button class="btn btn-secondary btn-sm btn-icon" id="exit-quiz-btn">
+                            <i data-lucide="x"></i> Quit Quiz
+                        </button>
+                        <h3 id="taking-quiz-title">Biology Exam Prep</h3>
+                        <div class="quiz-timer-badge">
+                            <i data-lucide="hourglass"></i>
+                            <span id="quiz-taker-timer">00:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress bar -->
+                    <div class="quiz-progress-wrapper">
+                        <div class="review-progress-bar-container">
+                            <div class="review-progress-bar-fill" id="quiz-progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <div class="quiz-progress-text" id="quiz-progress-text">Question 1 of 5</div>
+                    </div>
+
+                    <div class="quiz-body-card">
+                        <!-- Question content -->
+                        <div class="quiz-question-box">
+                            <h4 id="quiz-question-text">What is the powerhouse of the cell?</h4>
+                        </div>
+
+                        <!-- Answer options container (Multiple choice or short text) -->
+                        <div class="quiz-answers-box" id="quiz-answers-container">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="quiz-footer-actions">
+                        <button class="btn btn-primary" id="quiz-next-question-btn" disabled>
+                            Next Question <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Score Result Screen -->
+                <div id="quizzes-result-screen" class="quizzes-screen">
+                    <div class="quiz-result-card card-panel text-center">
+                        <div class="result-icon-success">
+                            <i data-lucide="trophy" class="trophy-award"></i>
+                        </div>
+                        <h2 id="result-greeting">Outstanding Job!</h2>
+                        <p class="subtitle" id="result-quiz-name">Biology Exam Prep</p>
+                        
+                        <div class="score-display">
+                            <span class="score-main" id="result-score-fraction">4 / 5</span>
+                            <span class="score-pct" id="result-score-percent">80% Accuracy</span>
+                        </div>
+
+                        <div class="result-breakdown" id="result-breakdown-details">
+                            <!-- Details injected dynamically -->
+                        </div>
+
+                        <div class="result-actions">
+                            <button class="btn btn-primary" id="result-retry-btn">
+                                <i data-lucide="rotate-ccw"></i> Retry Quiz
+                            </button>
+                            <button class="btn btn-secondary" id="result-close-btn">
+                                <i data-lucide="home"></i> Back to Studio
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL OVERLAYS -->
+
+    <!-- Create/Edit Task Modal -->
+    <div class="modal-overlay" id="task-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="task-modal-title">Create New Task</h3>
+                <button class="btn-close-modal" data-close="task-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="task-modal-form" class="modal-form">
+                <input type="hidden" id="task-edit-id">
+                
+                <div class="form-group">
+                    <label for="task-title">Task Title</label>
+                    <input type="text" id="task-title" required placeholder="e.g. Study Chemistry Chapter 4" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="task-desc">Description</label>
+                    <textarea id="task-desc" rows="3" placeholder="Explain details of the task..." class="form-input"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-category">Category</label>
+                        <input type="text" id="task-category" placeholder="e.g. Science, Math, CS" required class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-due-date">Due Date</label>
+                        <input type="date" id="task-due-date" required class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority" class="form-input">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-pomodoros">Est. Pomodoros (25m sessions)</label>
+                        <input type="number" id="task-pomodoros" min="1" max="10" value="2" class="form-input">
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close="task-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Deck Modal -->
+    <div class="modal-overlay" id="deck-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Deck</h3>
+                <button class="btn-close-modal" data-close="deck-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="deck-modal-form" class="modal-form">
+                <div class="form-group">
+                    <label for="deck-title">Deck Title</label>
+                    <input type="text" id="deck-title" required placeholder="e.g. Vocabulary, Organic Chem" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label for="deck-desc">Description (Optional)</label>
+                    <input type="text" id="deck-desc" placeholder="Brief summary of what this deck covers" class="form-input">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close="deck-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Deck</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Card Modal -->
+    <div class="modal-overlay" id="card-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Card to Deck</h3>
+                <button class="btn-close-modal" data-close="card-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="card-modal-form" class="modal-form">
+                <input type="hidden" id="card-deck-id">
+                <input type="hidden" id="card-edit-index">
+                <div class="form-group">
+                    <label for="card-front">Front Side (Question / Term)</label>
+                    <textarea id="card-front" rows="3" required placeholder="e.g. What is the speed of light?" class="form-input"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="card-back">Back Side (Answer / Explanation)</label>
+                    <textarea id="card-back" rows="3" required placeholder="e.g. Approximately 3 * 10^8 m/s" class="form-input"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close="card-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Card</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create Quiz Modal -->
+    <div class="modal-overlay" id="quiz-modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h3 id="quiz-modal-title">Quiz Builder</h3>
+                <button class="btn-close-modal" data-close="quiz-modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="quiz-modal-form" class="modal-form">
+                <input type="hidden" id="quiz-edit-id">
+                
+                <div class="form-group">
+                    <label for="quiz-title-input">Quiz Name</label>
+                    <input type="text" id="quiz-title-input" required placeholder="e.g. Physics Final Review" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label for="quiz-desc-input">Description (Optional)</label>
+                    <input type="text" id="quiz-desc-input" placeholder="e.g. Covers Chapters 1 to 5 mechanics" class="form-input">
+                </div>
+
+                <!-- Questions Builder Section -->
+                <div class="quiz-questions-builder">
+                    <div class="builder-header">
+                        <h4>Questions</h4>
+                        <button type="button" class="btn btn-secondary btn-sm" id="builder-add-q-btn">
+                            <i data-lucide="plus"></i> Add Question
+                        </button>
+                    </div>
+
+                    <div class="builder-questions-list" id="builder-questions-container">
+                        <!-- Added dynamically -->
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-close="quiz-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Quiz</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Code -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
